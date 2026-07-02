@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: library
+  datasource:
+    url: jdbc:mysql://localhost:3306/library?useSSL=false&serverTimezone=Asia/Taipei&characterEncoding=UTF-8
+    username: root
+    password: springboot
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+jwt:
+  #簽章密鑰，實務上應存放在環境變數而非直接寫在檔案裡，開發階段先這樣處理
+  secret: ThisIsADevelopmentOnlySecretKeyPleaseChangeInProduction123456
+  #token有效時間，設定為1小時
+  expiration: 3600000
